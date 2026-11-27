@@ -1,1 +1,1 @@
-Oi, professor. Aqui está o projeto, fiz uma lista de tarefas que ela não reseta, ou seja, você pode adicionar, remover, editar e confirmar uma atividade, tudo isso vai para o banco de dados no supabase. eu usei React, JavaScript, CSS, Supabase e Vercel
+Oi, professor. Aqui está o projeto, fiz uma lista de tarefas que ela não reseta, ou seja, você pode adicionar, remover, editar e confirmar uma atividade, tudo isso vai para o banco de dados no supabase. eu usei React, JavaScript, CSS, Supabase e Vercel.
