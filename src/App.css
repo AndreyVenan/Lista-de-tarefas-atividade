@@ -1,0 +1,154 @@
+:root {
+  --fundo: #f3f4f6;
+  --painel: #ffffff;
+  --texto: #222222;
+  --texto-secundario: #777777;
+  --borda: #e5e5e5;
+  --campo: #ffffff;
+  --borda-campo: #dddddd;
+  --botao: #333333;
+  --botao-hover: #555555;
+  --concluida: #999999;
+}
+
+:root[data-tema='escuro'] {
+  --fundo: #171717;
+  --painel: #242424;
+  --texto: #f1f1f1;
+  --texto-secundario: #aaaaaa;
+  --borda: #3a3a3a;
+  --campo: #303030;
+  --borda-campo: #484848;
+  --botao: #555555;
+  --botao-hover: #707070;
+  --concluida: #888888;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  transition: background 0.2s, color 0.2s;
+}
+
+.container {
+  width: 90%;
+  max-width: 750px;
+  min-height: calc(100vh - 60px);
+  margin: 60px auto 0;
+}
+
+header {
+  margin-bottom: 30px;
+}
+
+header p {
+  color: var(--texto-secundario);
+  margin-top: 5px;
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.painel {
+  background: var(--painel);
+  color: var(--texto);
+  padding: 25px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  transition: background 0.2s, border 0.2s;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+input:not([type="checkbox"]) {
+  padding: 12px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 5px;
+  background: var(--campo);
+  color: var(--texto);
+}
+
+input::placeholder {
+  color: var(--texto-secundario);
+}
+
+form input {
+  flex: 1;
+  min-width: 0;
+}
+
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 5px;
+  background: var(--botao);
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: var(--botao-hover);
+}
+
+.botao-tema {
+  white-space: nowrap;
+}
+
+.tarefa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.informacoes,
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.informacoes {
+  overflow-wrap: anywhere;
+}
+
+.concluida {
+  text-decoration: line-through;
+  color: var(--concluida);
+}
+
+.erro {
+  color: #e05252;
+  margin-bottom: 15px;
+}
+
+.vazio {
+  color: var(--texto-secundario);
+  margin-top: 15px;
+}
+
+@media (max-width: 550px) {
+  .container {
+    margin-top: 30px;
+  }
+
+  .cabecalho {
+    align-items: flex-start;
+  }
+
+  form,
+  .tarefa {
+    flex-wrap: wrap;
+  }
+}
