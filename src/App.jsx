@@ -1,7 +1,8 @@
 
 import { useState, useEffect } from 'react'
-import { supabase } from './services/supabase'
 import './App.css'
+
+const API_URL = 'https://lista-de-tarefas-atividade-backend.vercel.app'
 
 function App() {
   const [tarefas, setTarefas] = useState([])
@@ -30,16 +31,19 @@ function App() {
   }
 
   async function buscarTarefas() {
-    const { data, error } = await supabase
-      .from('tarefas')
-      .select('*')
-      .order('id', { ascending: false })
+    try {
+      const resposta = await fetch(`${API_URL}/tarefas`)
 
-    if (error) {
-      setErro('Erro ao carregar tarefas.')
-    } else {
+      if (!resposta.ok) throw new Error()
+
+      const data = await resposta.json()
+
+      data.sort((a, b) => b.id - a.id)
+
       setTarefas(data)
       setErro('')
+    } catch {
+      setErro('Erro ao carregar tarefas.')
     }
   }
 
@@ -48,17 +52,24 @@ function App() {
 
     if (!titulo.trim()) return
 
-    const { error } = await supabase
-      .from('tarefas')
-      .insert([{ titulo: titulo.trim() }])
+    try {
+      const resposta = await fetch(`${API_URL}/tarefas`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          titulo: titulo.trim()
+        })
+      })
 
-    if (error) {
+      if (!resposta.ok) throw new Error()
+
+      setTitulo('')
+      await buscarTarefas()
+    } catch {
       setErro('Erro ao adicionar tarefa.')
-      return
     }
-
-    setTitulo('')
-    await buscarTarefas()
   }
 
   function iniciarEdicao(tarefa) {
@@ -69,49 +80,65 @@ function App() {
   async function salvarEdicao(id) {
     if (!novoTitulo.trim()) return
 
-    const { error } = await supabase
-      .from('tarefas')
-      .update({ titulo: novoTitulo.trim() })
-      .eq('id', id)
+    const tarefa = tarefas.find(t => t.id === id)
 
-    if (error) {
+    try {
+      const resposta = await fetch(`${API_URL}/tarefas/${id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          titulo: novoTitulo.trim(),
+          concluida: tarefa.concluida
+        })
+      })
+
+      if (!resposta.ok) throw new Error()
+
+      setEditando(null)
+      setNovoTitulo('')
+      await buscarTarefas()
+    } catch {
       setErro('Erro ao editar tarefa.')
-      return
     }
-
-    setEditando(null)
-    setNovoTitulo('')
-    await buscarTarefas()
   }
 
   async function concluirTarefa(tarefa) {
-    const { error } = await supabase
-      .from('tarefas')
-      .update({ concluida: !tarefa.concluida })
-      .eq('id', tarefa.id)
+    try {
+      const resposta = await fetch(`${API_URL}/tarefas/${tarefa.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          titulo: tarefa.titulo,
+          concluida: !tarefa.concluida
+        })
+      })
 
-    if (error) {
+      if (!resposta.ok) throw new Error()
+
+      await buscarTarefas()
+    } catch {
       setErro('Erro ao atualizar tarefa.')
-      return
     }
-
-    await buscarTarefas()
   }
 
   async function excluirTarefa(id) {
     if (!window.confirm('Deseja excluir esta tarefa?')) return
 
-    const { error } = await supabase
-      .from('tarefas')
-      .delete()
-      .eq('id', id)
+    try {
+      const resposta = await fetch(`${API_URL}/tarefas/${id}`, {
+        method: 'DELETE'
+      })
 
-    if (error) {
+      if (!resposta.ok) throw new Error()
+
+      await buscarTarefas()
+    } catch {
       setErro('Erro ao excluir tarefa.')
-      return
     }
-
-    await buscarTarefas()
   }
 
   return (
